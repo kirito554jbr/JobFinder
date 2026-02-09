@@ -1,0 +1,13 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "firstName": "aymen",
+      "lastName": "jebrane",
+      "email": "aymen@gmail.com",
+      "password": "password123"
+    }
+  ],
+  "favorites": [],
+  "applications": []
+}
