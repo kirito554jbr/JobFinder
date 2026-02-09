@@ -1,10 +1,17 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "firstName": "aymen",
       "lastName": "jebrane",
       "email": "aymen@gmail.com",
+      "password": "password123"
+    },
+    {
+      "id": "2ea1",
+      "firstName": "anouar",
+      "lastName": "sorrour",
+      "email": "anouar@gmail.com",
       "password": "password123"
     }
   ],
