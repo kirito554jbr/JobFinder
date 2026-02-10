@@ -1,0 +1,50 @@
+<header class="bg-white shadow-md sticky top-0 z-50">
+  <nav class="container mx-auto px-4 py-4">
+    <div class="flex items-center justify-between">
+      <a routerLink="/" class="flex items-center space-x-2">
+        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+        <span class="text-xl font-bold text-gray-800">JobFinder</span>
+      </a>
+
+      <button (click)="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-gray-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path *ngIf="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          <path *ngIf="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="hidden md:flex items-center space-x-6">
+        <a routerLink="/jobs" routerLinkActive="text-blue-600" class="text-gray-600 hover:text-blue-600 transition-colors font-medium">Rechercher</a>
+
+        <ng-container *ngIf="isAuthenticated; else notAuth">
+          <a routerLink="/favorites" routerLinkActive="text-blue-600" class="text-gray-600 hover:text-blue-600 transition-colors font-medium">Favoris</a>
+          <a routerLink="/applications" routerLinkActive="text-blue-600" class="text-gray-600 hover:text-blue-600 transition-colors font-medium">Candidatures</a>
+          <a routerLink="/profile" routerLinkActive="text-blue-600" class="text-gray-600 hover:text-blue-600 transition-colors font-medium">Profil</a>
+          <button (click)="logout()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg">Déconnexion</button>
+        </ng-container>
+
+        <ng-template #notAuth>
+          <a routerLink="/auth/login" class="text-gray-600 hover:text-blue-600 transition-colors font-medium">Connexion</a>
+          <a routerLink="/auth/register" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg">Inscription</a>
+        </ng-template>
+      </div>
+    </div>
+
+    <div *ngIf="mobileMenuOpen" class="md:hidden mt-4 pb-4 border-t pt-4 space-y-3">
+      <a routerLink="/jobs" (click)="closeMobileMenu()" class="block py-2 text-gray-600 hover:text-blue-600">Rechercher</a>
+      <ng-container *ngIf="isAuthenticated; else mobileNotAuth">
+        <a routerLink="/favorites" (click)="closeMobileMenu()" class="block py-2 text-gray-600 hover:text-blue-600">Favoris</a>
+        <a routerLink="/applications" (click)="closeMobileMenu()" class="block py-2 text-gray-600 hover:text-blue-600">Candidatures</a>
+        <a routerLink="/profile" (click)="closeMobileMenu()" class="block py-2 text-gray-600 hover:text-blue-600">Profil</a>
+        <button (click)="logout()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded-lg mt-2">Déconnexion</button>
+      </ng-container>
+      <ng-template #mobileNotAuth>
+        <a routerLink="/auth/login" (click)="closeMobileMenu()" class="block py-2 text-gray-600 hover:text-blue-600">Connexion</a>
+        <a routerLink="/auth/register" (click)="closeMobileMenu()" class="block py-2 bg-blue-600 text-white font-medium rounded-lg text-center">Inscription</a>
+      </ng-template>
+    </div>
+  </nav>
+</header>

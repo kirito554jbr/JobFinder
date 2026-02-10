@@ -1,0 +1,29 @@
+<div class="flex items-center justify-center space-x-2 py-6">
+  <button (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1"
+          class="px-4 py-2 rounded-lg border transition-colors"
+          [ngClass]="currentPage === 1 ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+    </svg>
+  </button>
+
+  <ng-container *ngFor="let page of visiblePages">
+    <span *ngIf="page === '...'" class="px-3 py-2 text-gray-500">...</span>
+    <button *ngIf="page !== '...'" (click)="goToPage(+page)"
+            class="px-4 py-2 rounded-lg border transition-colors"
+            [ngClass]="currentPage === +page ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'">
+      {{ page }}
+    </button>
+  </ng-container>
+
+  <button (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages"
+          class="px-4 py-2 rounded-lg border transition-colors"
+          [ngClass]="currentPage === totalPages ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'bg-white text-gray-700 hover:bg-gray-50 border-gray-300'">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+    </svg>
+  </button>
+</div>
+<div class="text-center text-gray-500 text-sm">
+  Page {{ currentPage }} sur {{ totalPages }} ({{ totalResults }} résultats)
+</div>

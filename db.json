@@ -13,8 +13,48 @@
       "lastName": "sorrour",
       "email": "anouar@gmail.com",
       "password": "password123"
+    },
+    {
+      "id": "634a",
+      "firstName": "youness",
+      "lastName": "kamal",
+      "email": "youness@gmail.com",
+      "password": "$2b$10$c4PdFEek8Ao20Wzf3/fluewzwPJreGkEHeY4k0WFjnqybhHAqWzAu"
+    },
+    {
+      "id": "b891",
+      "firstName": "test",
+      "lastName": "test",
+      "email": "test@test.com",
+      "password": "password123"
     }
   ],
-  "favorites": [],
-  "applications": []
+  "favorites": [
+    {
+      "id": "87b6",
+      "userId": "b891",
+      "offerId": "19609118",
+      "title": "Threat Intelligence Analyst, Threat Defense",
+      "company": "DoorDash",
+      "location": "Flexible / Remote",
+      "url": "https://www.themuse.com/jobs/doordash/threat-intelligence-analyst-threat-defense",
+      "apiSource": "themuse",
+      "dateAdded": "2026-02-10T10:42:20.613Z"
+    }
+  ],
+  "applications": [
+    {
+      "id": "b790",
+      "userId": "b891",
+      "offerId": "19609118",
+      "apiSource": "themuse",
+      "title": "Threat Intelligence Analyst, Threat Defense",
+      "company": "DoorDash",
+      "location": "Flexible / Remote",
+      "url": "https://www.themuse.com/jobs/doordash/threat-intelligence-analyst-threat-defense",
+      "status": "refuse",
+      "notes": "",
+      "dateAdded": "2026-02-10T10:46:52.723Z"
+    }
+  ]
 }
