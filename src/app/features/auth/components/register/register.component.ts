@@ -49,7 +49,7 @@ export class RegisterComponent {
       this.authService.register(userData).subscribe({
         next: () => {
           // this.store.dispatch(loadFavorites());
-          // this.router.navigate(['/jobs']);
+          this.router.navigate(['/jobs']);
           this.router.navigate(['/']);
         },
         error: (error) => {

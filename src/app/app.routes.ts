@@ -9,10 +9,10 @@ export const routes: Routes = [
     path: 'auth',
     loadChildren: () => import('./features/auth/auth.routes').then(m => m.AUTH_ROUTES)
   },
-  // {
-  //   path: 'jobs',
-  //   loadChildren: () => import('./features/jobs/jobs.routes').then(m => m.JOBS_ROUTES)
-  // },
+  {
+    path: 'jobs',
+    loadChildren: () => import('./features/jobs/jobs.routes').then(m => m.JOBS_ROUTES)
+  },
   // {
   //   path: 'favorites',
   //   loadChildren: () => import('./features/favorites/favorites.routes').then(m => m.FAVORITES_ROUTES)

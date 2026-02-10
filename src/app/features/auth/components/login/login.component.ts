@@ -33,8 +33,8 @@ export class LoginComponent {
       this.authService.login(this.loginForm.value).subscribe({
         next: () => {
           // this.store.dispatch(loadFavorites());
-          // const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/jobs';
-          // this.router.navigate([returnUrl]);
+          const returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/jobs';
+          this.router.navigate([returnUrl]);
           this.router.navigate(['/']);
         },
         error: (error) => {
