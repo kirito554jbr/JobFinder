@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map, throwError, switchMap, catchError } from 'rxjs';
 import { User, LoginCredentials, RegisterData } from '../models/user.model';
 import { environment } from '../../../environments/environment';
+import * as bcrypt from 'bcryptjs';
 
 @Injectable({providedIn : 'root'})
 export class AuthService{
@@ -17,12 +18,15 @@ export class AuthService{
         if(existingUser.length > 0){
           return throwError(() => new Error('Un compte avec cet email existe déjà'))
         }
-        return this.http.post<User>(`${this.apiUrl}/users`, data);
+        // Hash the password before storing
+        const hashedPassword = bcrypt.hashSync(data.password, 10);
+        const userData = { ...data, password: hashedPassword };
+        return this.http.post<User>(`${this.apiUrl}/users`, userData);
       }),
       map(user =>{
-        const { password, ...userWithoutPssword } = user as User & { passrwod: string};
-        this.setCurrentUser(userWithoutPssword);
-        return userWithoutPssword;
+        const { password, ...userWithoutPassword } = user as User & { password: string};
+        this.setCurrentUser(userWithoutPassword);
+        return userWithoutPassword;
       }),
       catchError(error => {
         return throwError(() => error);
@@ -31,14 +35,21 @@ export class AuthService{
   }
 
   login(credentials: LoginCredentials): Observable<User>{
+    // Get user by email only, then compare hashed password
     return this.http.get<User[]>(
-      `${this.apiUrl}/users?email=${credentials.email}&password=${credentials.password}`
+      `${this.apiUrl}/users?email=${credentials.email}`
     ).pipe(
-      map(user => {
-        if(user.length === 0){
+      map(users => {
+        if(users.length === 0){
           throw new Error('Email ou mot de passe incorrect');
         }
-        const {password, ...userWithoutPassword} = user[0] as User & {password: string};
+        const user = users[0] as User & {password: string};
+        // Compare the provided password with the hashed password
+        const isPasswordValid = bcrypt.compareSync(credentials.password, user.password);
+        if (!isPasswordValid) {
+          throw new Error('Email ou mot de passe incorrect');
+        }
+        const {password, ...userWithoutPassword} = user;
         this.setCurrentUser(userWithoutPassword);
         return userWithoutPassword;
       }),
