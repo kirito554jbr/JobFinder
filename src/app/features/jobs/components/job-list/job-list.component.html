@@ -40,16 +40,16 @@
       </p>
     </div>
 
-    <!-- Jobs Grid -->
-<!--    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">-->
-<!--      @for (job of jobs; track job.id) {-->
-<!--        <app-job-card-->
-<!--          [job]="job"-->
-<!--          [isTracked]="trackedJobIds.has(job.id)"-->
-<!--          (onTrackApplication)="trackApplication($event)">-->
-<!--        </app-job-card>-->
-<!--      }-->
-<!--    </div>-->
+    <!--  Jobs Grid-->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      @for (job of jobs; track job.id) {
+        <app-job-card
+          [job]="job"
+          [isTracked]="trackedJobIds.has(job.id)"
+          (onTrackApplication)="trackApplication($event)">
+        </app-job-card>
+      }
+    </div>
 
     <!-- Pagination -->
     @if (totalPages > 1) {

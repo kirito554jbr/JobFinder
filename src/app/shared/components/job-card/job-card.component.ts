@@ -4,12 +4,14 @@ import {AuthService} from '../../../core/services/auth.service';
 import {Job} from '../../../core/models/job.model';
 import {RelativeDatePipe} from '../../pipes/relative-date.pipe';
 import {TruncatePipe} from '../../pipes/truncate.pipe';
+import {NgIf} from '@angular/common';
 
 @Component({
   selector: 'app-job-card',
   imports: [
     RelativeDatePipe,
-    TruncatePipe
+    TruncatePipe,
+    NgIf
   ],
   templateUrl: './job-card.component.html',
   styleUrl: './job-card.component.css'

@@ -1,0 +1,99 @@
+<div class="container mx-auto px-4 py-8">
+  <!-- Header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">Suivi des candidatures</h1>
+    <p class="text-gray-600">
+      Suivez l'état de toutes vos candidatures en un seul endroit
+    </p>
+  </div>
+
+  <!-- Stats -->
+  @if(applications.length > 0){
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl p-4 shadow-md text-center">
+      <div class="text-3xl font-bold text-gray-800">{{ applications.length }}</div>
+      <div class="text-sm text-gray-500">Total</div>
+    </div>
+      <div class="bg-yellow-50 rounded-xl p-4 shadow-md text-center">
+        <div class="text-3xl font-bold text-yellow-600">{{ getCountByStatus('en_attente') }}</div>
+        <div class="text-sm text-yellow-600">En attente</div>
+      </div>
+      <div class="bg-green-50 rounded-xl p-4 shadow-md text-center">
+        <div class="text-3xl font-bold text-green-600">{{ getCountByStatus('accepte') }}</div>
+        <div class="text-sm text-green-600">Acceptées</div>
+      </div>
+      <div class="bg-red-50 rounded-xl p-4 shadow-md text-center">
+        <div class="text-3xl font-bold text-red-600">{{ getCountByStatus('refuse') }}</div>
+        <div class="text-sm text-red-600">Refusées</div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="flex gap-2 mb-6 flex-wrap">
+      <button
+        (click)="filterStatus = null"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+        [class]="!filterStatus ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'">
+        Toutes ({{ applications.length }})
+      </button>
+      <button
+        (click)="filterStatus = 'en_attente'"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+        [class]="filterStatus === 'en_attente' ? 'bg-yellow-500 text-white' : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'">
+        En attente ({{ getCountByStatus('en_attente') }})
+      </button>
+      <button
+        (click)="filterStatus = 'accepte'"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+        [class]="filterStatus === 'accepte' ? 'bg-green-500 text-white' : 'bg-green-100 text-green-700 hover:bg-green-200'">
+        Acceptées ({{ getCountByStatus('accepte') }})
+      </button>
+      <button
+        (click)="filterStatus = 'refuse'"
+        class="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+        [class]="filterStatus === 'refuse' ? 'bg-red-500 text-white' : 'bg-red-100 text-red-700 hover:bg-red-200'">
+        Refusées ({{ getCountByStatus('refuse') }})
+      </button>
+    </div>
+  }
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <app-loading-spinner message="Chargement des candidatures..."></app-loading-spinner>
+  } @else if (applications.length === 0) {
+    <!-- Empty State -->
+    <div class="text-center py-16">
+      <svg class="w-24 h-24 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+      </svg>
+      <h3 class="text-xl font-semibold text-gray-700 mb-2">
+        Aucune candidature suivie
+      </h3>
+      <p class="text-gray-500 mb-6">
+        Commencez à suivre vos candidatures pour ne rien oublier
+      </p>
+      <a routerLink="/jobs" class="btn-primary">
+        Rechercher des offres
+      </a>
+    </div>
+  } @else {
+    <!-- Applications Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      @for (application of filteredApplications; track application.id) {
+        <app-application-card
+          [application]="application"
+          (statusChange)="onStatusChange($event)"
+          (notesChange)="onNotesChange($event)"
+          (delete)="onDelete($event)">
+        </app-application-card>
+      }
+    </div>
+
+    @if (filteredApplications.length === 0 && filterStatus) {
+      <div class="text-center py-12">
+        <p class="text-gray-500">Aucune candidature avec ce statut</p>
+      </div>
+    }
+  }
+</div>

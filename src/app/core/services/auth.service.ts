@@ -82,4 +82,22 @@ export class AuthService{
     sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(user));
   }
 
+  updateProfile(userId: number, data: Partial<User>): Observable<User> {
+    return this.http.patch<User>(`${this.apiUrl}/users/${userId}`, data).pipe(
+      map(user => {
+        const { password, ...userWithoutPassword } = user as User & { password?: string };
+        this.setCurrentUser(userWithoutPassword);
+        return userWithoutPassword;
+      })
+    );
+  }
+
+  deleteAccount(userId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/users/${userId}`).pipe(
+      map(() => {
+        this.logout();
+      })
+    );
+  }
+
 }

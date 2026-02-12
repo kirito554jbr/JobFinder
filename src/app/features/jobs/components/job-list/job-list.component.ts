@@ -11,6 +11,8 @@ import { Job, JobSearchParams, JobSearchResult } from '../../../../core/models/j
 import { Store } from '@ngrx/store';
 import {LoadingSpinnerComponent} from '../../../../shared/components/loading-spinner/loading-spinner.component';
 import {PaginationComponent} from '../../../../shared/components/pagination/pagination.component';
+import {JobCardComponent} from '../../../../shared/components/job-card/job-card.component';
+import {ApplicationService} from '../../../../core/services/application.service';
 // import { loadFavorites } from '../../../../store/favorites/favorites.actions';
 
 @Component({
@@ -18,14 +20,15 @@ import {PaginationComponent} from '../../../../shared/components/pagination/pagi
   imports: [
     LoadingSpinnerComponent,
     JobSearchFormComponent,
-    PaginationComponent
+    PaginationComponent,
+    JobCardComponent
   ],
   templateUrl: './job-list.component.html',
   styleUrl: './job-list.component.css'
 })
 export class JobListComponent implements OnInit {
   private jobService = inject(JobService);
-  // private applicationService = inject(ApplicationService);
+  private applicationService = inject(ApplicationService);
   private authService = inject(AuthService);
   // private store = inject(Store);
 
@@ -41,10 +44,10 @@ export class JobListComponent implements OnInit {
   trackedJobIds = new Set<string>();
 
   ngOnInit(): void {
-    // if (this.authService.isAuthenticated()) {
+    if (this.authService.isAuthenticated()) {
     //   this.store.dispatch(loadFavorites());
-    //   this.loadTrackedApplications();
-    // }
+      this.loadTrackedApplications();
+    }
   }
 
   onSearch(params: Partial<JobSearchParams>): void {
@@ -89,39 +92,39 @@ export class JobListComponent implements OnInit {
     });
   }
 
-  // private loadTrackedApplications(): void {
-  //   this.applicationService.getApplications().subscribe({
-  //     next: (applications) => {
-  //       this.trackedJobIds = new Set(applications.map(app => app.offerId));
-  //     }
-  //   });
-  // }
+  private loadTrackedApplications(): void {
+    this.applicationService.getApplications().subscribe({
+      next: (applications) => {
+        this.trackedJobIds = new Set(applications.map(app => app.offerId));
+      }
+    });
+  }
 
-  // trackApplication(job: Job): void {
-  //   const user = this.authService.getCurrentUser();
-  //   if (!user?.id) return;
-  //
-  //   const application = {
-  //     userId: user.id,
-  //     offerId: job.id,
-  //     apiSource: job.apiSource,
-  //     title: job.title,
-  //     company: job.company,
-  //     location: job.location,
-  //     url: job.url,
-  //     status: 'en_attente' as const,
-  //     notes: '',
-  //     dateAdded: new Date().toISOString()
-  //   };
-  //
-  //   this.applicationService.addApplication(application).subscribe({
-  //     next: () => {
-  //       this.trackedJobIds.add(job.id);
-  //     },
-  //     error: (error) => {
-  //       console.error('Error tracking application:', error);
-  //     }
-  //   });
-  // }
+  trackApplication(job: Job): void {
+    const user = this.authService.getCurrentUser();
+    if (!user?.id) return;
+
+    const application = {
+      userId: user.id,
+      offerId: job.id,
+      apiSource: job.apiSource,
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      url: job.url,
+      status: 'en_attente' as const,
+      notes: '',
+      dateAdded: new Date().toISOString()
+    };
+
+    this.applicationService.addApplication(application).subscribe({
+      next: () => {
+        this.trackedJobIds.add(job.id);
+      },
+      error: (error) => {
+        console.error('Error tracking application:', error);
+      }
+    });
+  }
 }
 

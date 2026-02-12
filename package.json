@@ -21,7 +21,6 @@
     "@ngrx/effects": "^19.2.1",
     "@ngrx/store": "^19.2.1",
     "@ngrx/store-devtools": "^19.2.1",
-    "@tailwindcss/postcss": "^4.1.18",
     "autoprefixer": "^10.4.24",
     "bcryptjs": "^3.0.3",
     "postcss": "^8.5.6",

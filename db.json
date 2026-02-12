@@ -55,6 +55,19 @@
       "status": "refuse",
       "notes": "",
       "dateAdded": "2026-02-10T10:46:52.723Z"
+    },
+    {
+      "id": "dd90",
+      "userId": "634a",
+      "offerId": "5626079400",
+      "apiSource": "adzuna",
+      "title": "Agent d'exploitation(H/F)",
+      "company": "Domino RH - Missions Décines",
+      "location": "Corbas, Lyon",
+      "url": "https://www.adzuna.fr/details/5626079400?utm_medium=api&utm_source=ceea54ff",
+      "status": "refuse",
+      "notes": "nothing",
+      "dateAdded": "2026-02-12T13:05:22.109Z"
     }
   ]
 }

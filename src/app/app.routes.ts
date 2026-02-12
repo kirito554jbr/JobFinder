@@ -17,13 +17,13 @@ export const routes: Routes = [
   //   path: 'favorites',
   //   loadChildren: () => import('./features/favorites/favorites.routes').then(m => m.FAVORITES_ROUTES)
   // },
-  // {
-  //   path: 'applications',
-  //   loadChildren: () => import('./features/applications/applications.routes').then(m => m.APPLICATIONS_ROUTES)
-  // },
-  // {
-  //   path: 'profile',
-  //   loadChildren: () => import('./features/profile/profile.routes').then(m => m.PROFILE_ROUTES)
-  // },
+  {
+    path: 'applications',
+    loadChildren: () => import('./features/applications/applications.routes').then(m => m.APPLICATIONS_ROUTES)
+  },
+  {
+    path: 'profile',
+    loadChildren: () => import('./features/profile/profile.routes').then(m => m.PROFILE_ROUTES)
+  },
   // { path: '**', redirectTo: '' }
 ];
