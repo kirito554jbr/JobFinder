@@ -68,6 +68,32 @@
       "status": "refuse",
       "notes": "nothing",
       "dateAdded": "2026-02-12T13:05:22.109Z"
+    },
+    {
+      "id": "764f",
+      "userId": "634a",
+      "offerId": "5625917032",
+      "apiSource": "adzuna",
+      "title": "Aide à Domicile - Temps Complet H/F",
+      "company": "Aidadomi",
+      "location": " Gémenos, La Ciotat",
+      "url": "https://www.adzuna.fr/details/5625917032?utm_medium=api&utm_source=ceea54ff",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-12T13:13:28.261Z"
+    },
+    {
+      "id": "86c4",
+      "userId": "634a",
+      "offerId": "5625826749",
+      "apiSource": "adzuna",
+      "title": "Développeur Angular Senior - Remote 3j/ mois sur site F/H",
+      "company": "Externatic",
+      "location": "Lyon, Rhône",
+      "url": "https://www.adzuna.fr/details/5625826749?utm_medium=api&utm_source=ceea54ff",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-12T13:13:41.009Z"
     }
   ]
 }
