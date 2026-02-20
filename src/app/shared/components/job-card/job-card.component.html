@@ -5,15 +5,15 @@
       <p class="text-blue-600 font-medium">{{ job.company }}</p>
     </div>
 
-<!--    <button *ngIf="isAuthenticated" (click)="toggleFavorite($event)"-->
-<!--            class="p-2 rounded-full hover:bg-gray-100 transition-colors"-->
-<!--            [ngClass]="(isFavorite$ | async) ? 'text-red-500' : 'text-gray-400'"-->
-<!--            [title]="(isFavorite$ | async) ? 'Retirer des favoris' : 'Ajouter aux favoris'">-->
-<!--      <svg class="w-6 h-6" [attr.fill]="(isFavorite$ | async) ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">-->
-<!--        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"-->
-<!--              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>-->
-<!--      </svg>-->
-<!--    </button>-->
+    <button *ngIf="isAuthenticated" (click)="toggleFavorite($event)"
+            class="p-2 rounded-full hover:bg-gray-100 transition-colors"
+            [ngClass]="(isFavorite$ | async) ? 'text-red-500' : 'text-gray-400'"
+            [title]="(isFavorite$ | async) ? 'Retirer des favoris' : 'Ajouter aux favoris'">
+      <svg class="w-6 h-6" [attr.fill]="(isFavorite$ | async) ? 'currentColor' : 'none'" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+    </button>
   </div>
 
   <div class="flex flex-wrap gap-3 mb-4 text-sm text-gray-600">
