@@ -17,8 +17,6 @@ export class JobService {
   searchJobs(params: JobSearchParams): Observable<JobSearchResult> {
     const country = this.getCountryCode(params.location);
 
-    // 1. Use API-side keyword search if available
-    // Adzuna uses 'what' for keywords and 'where' for location
     let httpParams = new HttpParams()
       .set('app_id', this.appId)
       .set('app_key', this.apiKey)
@@ -33,10 +31,8 @@ export class JobService {
       httpParams = httpParams.set('where', params.location!);
     }
 
-    // Build URL: Adzuna path structure is baseUrl/country/search/page
     const url = `${this.baseUrl}/${country}/search/${params.page}`;
 
-    // 2. jsonp expects the params as part of the URL string usually
     const fullUrlWithParams = `${url}?${httpParams.toString()}`;
 
     return this.http.jsonp<any>(fullUrlWithParams, 'callback').pipe(
@@ -52,7 +48,6 @@ export class JobService {
     const rawResults = response.results || [];
     const keywordLower = params.keywords?.toLowerCase().trim();
 
-    // 3. Strict Title Filtering (since API 'what' also searches description)
     const filtered = !keywordLower
       ? rawResults
       : rawResults.filter((item: any) => item.title?.toLowerCase().includes(keywordLower));

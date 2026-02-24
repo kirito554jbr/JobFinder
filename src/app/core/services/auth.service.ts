@@ -18,7 +18,6 @@ export class AuthService{
         if(existingUser.length > 0){
           return throwError(() => new Error('Un compte avec cet email existe déjà'))
         }
-        // Hash the password before storing
         const hashedPassword = bcrypt.hashSync(data.password, 10);
         const userData = { ...data, password: hashedPassword };
         return this.http.post<User>(`${this.apiUrl}/users`, userData);
@@ -35,7 +34,6 @@ export class AuthService{
   }
 
   login(credentials: LoginCredentials): Observable<User>{
-    // Get user by email only, then compare hashed password
     return this.http.get<User[]>(
       `${this.apiUrl}/users?email=${credentials.email}`
     ).pipe(
@@ -44,7 +42,6 @@ export class AuthService{
           throw new Error('Email ou mot de passe incorrect');
         }
         const user = users[0] as User & {password: string};
-        // Compare the provided password with the hashed password
         const isPasswordValid = bcrypt.compareSync(credentials.password, user.password);
         if (!isPasswordValid) {
           throw new Error('Email ou mot de passe incorrect');

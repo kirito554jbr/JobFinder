@@ -1,60 +1,54 @@
-# JobFinder
+# 🔍 JobFinder - Application de Recherche d'Emploi
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
+**JobFinder** est une Single Page Application (SPA) moderne développée avec **Angular 17+**. Elle permet aux chercheurs d'emploi de centraliser leurs recherches en agrégeant des offres provenant d'APIs internationales, de gérer leurs favoris avec **NgRx** et de suivre l'état de leurs candidatures en temps réel.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Fonctionnalités
 
-```bash
-ng serve
-```
+### 🌐 Recherche d'Offres
+* **Moteur de recherche multicritères** : Filtrage par mots-clés (titre du poste uniquement) et localisation.
+* **Consommation d'API Externes** : Intégration avec des sources internationales (Adzuna, etc.).
+* **Pagination & Tri** : Résultats fluides avec tri par date de publication (du plus récent au plus ancien).
+* **Indicateur de chargement** : Expérience utilisateur optimisée durant les appels API.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### 🔐 Authentification (Simulation)
+* **Système de compte** : Inscription et connexion via une "Fake Auth" utilisant **JSON Server**.
+* **Sécurisation** : Protection des routes par `AuthGuard`.
+* **Persistance** : Gestion de la session via `localStorage` ou `sessionStorage`.
 
-## Code scaffolding
+### ❤️ Gestion des Favoris (State Management)
+* **NgRx** : Utilisation du store pour une gestion d'état globale et réactive.
+* **Persistence** : Sauvegarde des favoris dans `db.json` associée à l'ID utilisateur.
+* **Contrôle de doublons** : Un utilisateur ne peut pas ajouter deux fois la même offre.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 📝 Suivi des Candidatures
+* **Dashboard de suivi** : Liste complète des candidatures envoyées.
+* **États personnalisés** : Gestion des statuts (*En attente, Accepté, Refusé*).
+* **Notes personnelles** : Ajout de commentaires pour chaque candidature.
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🛠️ Stack Technique
 
-```bash
-ng generate --help
-```
+| Technologie | Utilisation |
+| :--- | :--- |
+| **Angular 17+** | Framework principal (Standalone components) |
+| **NgRx** | Gestion d'état pour la partie Favoris |
+| **RxJS** | Programmation réactive et Observables |
+| **JSON Server** | Simulation d'API REST (db.json) |
+| **Tailwind / Bootstrap** | Design responsive et UI |
 
-## Building
+---
 
-To build the project run:
+## 📂 Structure du Projet
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
-# JobFinder
+```text
+src/
+├── app/
+│   ├── core/            # Guards, Intercepteurs, Services globaux
+│   ├── shared/          # Composants réutilisables, Pipes
+│   ├── features/        # Pages et modules métiers (Auth, Jobs, Tracking)
+│   ├── store/           # NgRx (Actions, Reducers, Selectors, Effects)
+│   └── app.routes.ts    # Routage et Lazy Loading
+└── assets/              # Fichiers statiques

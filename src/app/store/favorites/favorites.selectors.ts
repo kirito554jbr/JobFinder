@@ -33,3 +33,4 @@ export const selectFavoriteByOfferId = (offerId: string) => createSelector(
   (favorites) => favorites.find(f => f.offerId === offerId)
 );
 
+

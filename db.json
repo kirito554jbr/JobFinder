@@ -51,6 +51,28 @@
       "url": "https://www.adzuna.fr/details/5638594946?utm_medium=api&utm_source=ceea54ff",
       "apiSource": "adzuna",
       "dateAdded": "2026-02-20T20:12:16.716Z"
+    },
+    {
+      "id": "c525",
+      "userId": "634a",
+      "offerId": "5642259683",
+      "title": "Agent de Montage Assemblage H/F",
+      "company": "Randstad",
+      "location": "Corbas, Lyon",
+      "url": "https://www.adzuna.fr/details/5642259683?utm_medium=api&utm_source=ceea54ff",
+      "apiSource": "adzuna",
+      "dateAdded": "2026-02-23T11:33:07.117Z"
+    },
+    {
+      "id": "86e9",
+      "userId": "634a",
+      "offerId": "5643401683",
+      "title": "Freelance Data Science Engineer (Python & SQL)",
+      "company": "Mindrift",
+      "location": "Paris, Ile-de-France",
+      "url": "https://www.adzuna.fr/details/5643401683?utm_medium=api&utm_source=ceea54ff",
+      "apiSource": "adzuna",
+      "dateAdded": "2026-02-24T10:11:38.054Z"
     }
   ],
   "applications": [
@@ -105,6 +127,19 @@
       "status": "en_attente",
       "notes": "",
       "dateAdded": "2026-02-12T13:13:41.009Z"
+    },
+    {
+      "id": "7bd2",
+      "userId": "634a",
+      "offerId": "5642256375",
+      "apiSource": "adzuna",
+      "title": "Technicien de Maintenance SAV Plateformes Élévatrices H/F",
+      "company": "Page Personnel",
+      "location": "Aubagne, Marseille",
+      "url": "https://www.adzuna.fr/details/5642256375?utm_medium=api&utm_source=ceea54ff",
+      "status": "en_attente",
+      "notes": "",
+      "dateAdded": "2026-02-23T11:58:58.179Z"
     }
   ]
 }
